@@ -1,0 +1,108 @@
+{
+  "_comment": "Guardian Edge config. Thresholds are STARTING POINTS from simulation - retune with calibrate.py on real board data in the competition room.",
+  "detector": {
+    "sample_period_s": 2.0,
+    "window_s": 60,
+    "th_dT_per_min": 0.865,
+    "th_dAH_per_min": 0.38,
+    "th_dP_hpa": 99.0,
+    "confirm_windows": 3,
+    "cooldown_s": 120,
+    "tilt_alarm_deg": 25.0,
+    "impact_g": 2.2,
+    "freefall_g": 0.55,
+    "tamper_hold_s": 1.0
+  },
+  "mqtt": {
+    "device_id": "<YOUR-DEVICE-ID>",
+    "password": "<YOUR-PASSWORD>",
+    "broker": "mqtt.tesaiot.com",
+    "port": 8884,
+    "ca_file": "ca-chain.pem",
+    "mutual_tls": false,
+    "cert_file": "device-cert.pem",
+    "key_file": "device-key.pem"
+  },
+  "serial": {
+    "baud": 921600,
+    "_note": "921600 = Bitstream Studio firmware (tesaiot-bitstream-*.hex, drsanti repo). 115200 = Digital Twin Sensor Studio firmware (TESA-AIoT-Platform repo). Run probe_serial.py to confirm on the actual board."
+  },
+  "sim": {
+    "onset_s": 120.0
+  },
+  "paths": {
+    "event_log": "events.log",
+    "queue": "queue.jsonl"
+  },
+  "bitstream": {
+    "url": "ws://127.0.0.1:9998",
+    "_note": "sensorId 2 = SHT40, sensorId 0 = BMI270 (accel in milli-g)",
+    "keymap": {
+      "temp_c": {
+        "sensorId": 2,
+        "index": 0,
+        "scale": 0.01
+      },
+      "rh_pct": {
+        "sensorId": 2,
+        "index": 1,
+        "scale": 0.01
+      },
+      "ax": {
+        "sensorId": 0,
+        "index": 0,
+        "scale": 0.001
+      },
+      "ay": {
+        "sensorId": 0,
+        "index": 1,
+        "scale": 0.001
+      },
+      "az": {
+        "sensorId": 0,
+        "index": 2,
+        "scale": 0.001
+      }
+    }
+  },
+  "telegram": {
+    "enabled": true,
+    "bot_token": "8821001175:AAEr7JZrzZqWOqCbyMXG-YSYTRdRBfZAYUE",
+    "chat_id": "8221013916"
+  },
+  "calibration": {
+    "_note": "board self-heats. Measure true room temp, set offset = room - reading. Detection is slope-based so this only affects displayed values.",
+    "temp_offset_c": -6.0,
+    "rh_offset_pct": 0.0
+  },
+  "robot": {
+    "enabled": false,
+    "_note": "set enabled true and port to the IPST-SE COM port (NOT the TESA board's). Check Device Manager.",
+    "port": "<COM4>",
+    "baud": 9600
+  },
+  "location": {
+    "_note": "shown in every alert so the responder knows where to go",
+    "zone": "หอประชุม",
+    "site": "ชั้น 2",
+    "robot_id": "GE-01"
+  },
+  "camera": {
+    "enabled": true,
+    "_note": "show_window false if the live view still stutters - capture and motion detection keep working either way",
+    "device_index": 0,
+    "show_window": true,
+    "motion_detection": true,
+    "motion_min_area": 4000,
+    "motion_cooldown_s": 20,
+    "warmup_frames": 20,
+    "save_dir": "evidence"
+  },
+  "vision": {
+    "enabled": false,
+    "_note": "if you get HTTP 400, the key is the wrong type. Get one from aistudio.google.com/apikey - it starts with AIza",
+    "gemini_api_key": "",
+    "anthropic_api_key": "",
+    "timeout_s": 15
+  }
+}
